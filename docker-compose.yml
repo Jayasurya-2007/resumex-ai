@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: resumex
+      POSTGRES_PASSWORD: resumex_dev_password
+      POSTGRES_DB: resumex_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U resumex -d resumex_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql://resumex:resumex_dev_password@db:5432/resumex_db
+      JWT_SECRET_KEY: change-this-in-production-to-a-strong-random-string
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      AI_PROVIDER: none
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

@@ -1,0 +1,6 @@
+# Optional heavy ML dependencies for local dense-vector Sentence Transformers matching.
+# Install separately when deploying on instances with >= 2GB RAM:
+#   pip install -r requirements-ml.txt
+# Then set ENABLE_SENTENCE_TRANSFORMERS=true in .env
+sentence-transformers>=3.0.0
+torch>=2.2.0

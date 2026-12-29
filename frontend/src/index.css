@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #080A10;
+    color: #FFFFFF;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #080A10;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .rx-card {
+    @apply bg-bg-card border border-white/[0.07] rounded-2xl shadow-card-dark;
+  }
+
+  .rx-glass {
+    @apply bg-[#111521]/80 backdrop-blur-md border border-white/[0.08] rounded-2xl shadow-card-dark;
+  }
+
+  .rx-input {
+    @apply w-full bg-bg-secondary border border-white/[0.1] rounded-xl px-4 py-3 text-sm text-white placeholder:text-txt-secondary/60 focus:outline-none focus:border-brand-royal focus:ring-2 focus:ring-brand-royal/25 transition-all;
+  }
+
+  .rx-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-royal hover:bg-brand-electric text-white font-semibold text-sm px-5 py-3 shadow-royal-sm hover:shadow-royal-md transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99];
+  }
+
+  .rx-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-bg-secondary hover:bg-bg-elevated border border-white/[0.1] text-white font-medium text-sm px-5 py-3 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .rx-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-status-error/15 hover:bg-status-error/25 border border-status-error/30 text-red-400 font-medium text-sm px-4 py-2.5 transition-all duration-200 disabled:opacity-50;
+  }
+
+  .rx-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium border;
+  }
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080A10;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E2638;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4169E1;
+}
+
+/* Skeleton shimmer */
+.rx-skeleton {
+  background: linear-gradient(90deg, #171D2B 25%, #1E2638 50%, #171D2B 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
